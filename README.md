@@ -1,32 +1,43 @@
-# React + TypeScript + Vite
+# StockFlow
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+StockFlow is a full-stack inventory management application.
 
-Currently, two official plugins are available:
+## Repository structure
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- `frontend/` — React, TypeScript, Vite and Tailwind CSS application.
+- `backend/` — Node.js, Express and MongoDB API.
 
-## React Compiler
+## Requirements
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Node.js 20+
+- MongoDB (local instance or MongoDB Atlas)
 
-## Expanding the Oxlint configuration
+## Setup
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+### Backend
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+cd backend
+npm install
+cp .env.example .env
+# Set MONGODB_URI and other values in .env
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+API health check: http://localhost:5000/api/health
+
+### Frontend
+
+Open another terminal:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Vite runs at http://localhost:5173. API requests can use the `/api` prefix; the Vite development server proxies them to the backend.
+
+## Environment variables
+
+Never commit your real `.env` file. Use `backend/.env.example` as the template.
