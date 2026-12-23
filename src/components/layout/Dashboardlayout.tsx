@@ -1,5 +1,6 @@
 import Sidebar from "./Sidebar";
 import Header from "./Header";
+import Dashboard from "../../pages/Dashboard";
 function DashboardLayout() {
   return (
     <div className="flex min-h-screen bg-black">
@@ -15,7 +16,7 @@ function DashboardLayout() {
 
         {/* Page content */}
         <main className="flex-1 p-6">
-          {/* Dashboard content will come here */}
+            <Dashboard />
         </main>
 
       </div>
