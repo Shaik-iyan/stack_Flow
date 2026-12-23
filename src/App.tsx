@@ -1,17 +1,10 @@
-import Sidebar from "./components/layout/Sidebar";
+import DashboardLayout from "./components/layout/Dashboardlayout";
+
 function App() {
   return (
-    <div className="bg-black">
-      <div className="flex min-h-screen">
-      <Sidebar />
-      </div>
-      <main className=" ">
-        
-          <h1>Inventory Dashboard</h1>
-        
-      </main>
+    <div className="bg-gray-900 min-h-screen">
+      <DashboardLayout />
     </div>
-    
   );
 }
 
